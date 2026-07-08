@@ -14,6 +14,7 @@
     @media (prefers-color-scheme: dark) {
       body { color: #e5e5e7; background: #000; }
       .card { background: #1c1c1e !important; }
+      table, th, td { border-color: #333 !important; }
     }
     header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
     header .logo {
@@ -28,6 +29,9 @@
       background: #f2f2f7; border-radius: 14px; padding: 18px 20px; margin: 20px 0;
       font-weight: 600;
     }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }
+    th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: rgba(128,128,128,0.08); }
     a { color: #0a84ff; }
     footer { margin-top: 48px; color: #8e8e93; font-size: 13px; }
   </style>
@@ -37,63 +41,70 @@
     <div class="logo">📂</div>
     <h1>Privacy Policy — SegreterIA</h1>
   </header>
-  <p class="updated">Ultimo aggiornamento: 7 luglio 2026</p>
+  <p class="updated">Ultimo aggiornamento: 8 luglio 2026</p>
 
-  <div class="card">SegreterIA non raccoglie i tuoi documenti: restano sul tuo iPhone.</div>
+  <div class="card">SegreterIA è progettata attorno alla privacy: i tuoi documenti restano sul tuo iPhone. Gli unici dati che possono raggiungere i nostri sistemi sono facoltativi e sotto il tuo controllo.</div>
 
-  <h2>Dove stanno i tuoi dati</h2>
+  <p>Questa pagina spiega, come richiesto dal GDPR (Reg. UE 2016/679), quali dati trattiamo e quali diritti hai.</p>
+
+  <h2>Titolare del trattamento</h2>
+  <p>Alessandro Frongia — contatto: <a href="mailto:alessandro.segreter@gmail.com">alessandro.segreter@gmail.com</a></p>
+
+  <h2>Dove stanno i tuoi documenti</h2>
   <p>Tutti i documenti, le immagini, i testi e le scadenze che inserisci in SegreterIA
-  sono salvati <strong>esclusivamente sul tuo dispositivo</strong>. Non esiste alcun
-  server di SegreterIA che riceva i tuoi documenti: nessun contenuto viene trasmesso a
-  noi o a terze parti.</p>
-
-  <h2>Cosa avviene sul dispositivo</h2>
+  sono salvati <strong>esclusivamente sul tuo dispositivo</strong>. Nessun documento o
+  contenuto personale viene trasmesso a noi o a terze parti.</p>
   <ul>
-    <li><strong>Lettura dei documenti (OCR)</strong>: eseguita interamente sul dispositivo
-    con le tecnologie di Apple (Vision). Le immagini non lasciano mai l'iPhone.</li>
-    <li><strong>Notifiche</strong>: i promemoria delle scadenze sono notifiche locali,
-    programmate dal sistema operativo sul dispositivo.</li>
-    <li><strong>Fotocamera e Foto</strong>: l'accesso avviene solo quando scegli di
-    scansionare o importare un documento, e serve unicamente a quella operazione.</li>
+    <li><strong>Lettura documenti (OCR)</strong>: sul dispositivo con le tecnologie di Apple (Vision).</li>
+    <li><strong>Notifiche</strong>: promemoria locali programmati dal sistema operativo.</li>
+    <li><strong>Fotocamera e Foto</strong>: usate solo quando scegli di scansionare o importare un documento.</li>
   </ul>
 
-  <h2>Email (facoltativa)</h2>
-  <p>Se scegli volontariamente di iscriverti alle comunicazioni dalle Impostazioni
-  dell'app, il tuo indirizzo email viene salvato sui nostri sistemi (Supabase, server
-  nell'Unione Europea) e usato esclusivamente per inviarti aggiornamenti sull'app e sul
-  tuo abbonamento tramite il servizio di invio email (Brevo). L'indirizzo non viene
-  condiviso con terze parti per altri scopi e puoi chiederne la cancellazione in qualsiasi
-  momento scrivendo al contatto in fondo a questa pagina. Nessun documento o contenuto
-  personale viene mai trasmesso: solo l'indirizzo email e un identificativo anonimo
-  dell'installazione.</p>
+  <h2>Dati che trattiamo (solo se scegli tu)</h2>
+  <table>
+    <tr><th>Dato</th><th>Quando</th><th>Base giuridica</th><th>Finalità</th></tr>
+    <tr><td>Indirizzo email</td><td>Solo se ti iscrivi dalle Impostazioni</td><td>Consenso (art. 6.1.a)</td><td>Aggiornamenti su app e abbonamento</td></tr>
+    <tr><td>Profilo anonimo (uso, provenienza)</td><td>Solo se rispondi all'onboarding</td><td>Consenso (art. 6.1.a)</td><td>Migliorare l'app in forma aggregata</td></tr>
+    <tr><td>Stato abbonamento (token anonimo)</td><td>Se ti abboni</td><td>Esecuzione del contratto (art. 6.1.b)</td><td>Riconoscere l'abbonamento attivo</td></tr>
+  </table>
+  <p>Il profilo di onboarding è collegato solo a un <strong>identificativo casuale</strong>
+  dell'installazione, mai al tuo nome. Puoi saltare quelle domande.</p>
 
-  <h2>Personalizzazione (facoltativa)</h2>
-  <p>Al primo avvio l'app può chiederti, senza alcun obbligo, per cosa la userai
-  (es. lavoro, famiglia, studio) e dove l'hai conosciuta. Le risposte sono
-  <strong>anonime</strong> — collegate solo a un identificativo casuale
-  dell'installazione, mai al tuo nome o alla tua email — e le usiamo in forma
-  aggregata per migliorare l'app. Puoi saltare queste domande con un tocco.</p>
+  <h2>Con chi condividiamo (responsabili del trattamento)</h2>
+  <p>Non vendiamo né cediamo i tuoi dati per scopi di marketing di terzi. Ci appoggiamo
+  solo a fornitori che trattano i dati per nostro conto:</p>
+  <ul>
+    <li><strong>Apple</strong> — App Store e abbonamenti (non riceviamo dati di pagamento). <a href="https://www.apple.com/legal/privacy/">Privacy Apple</a></li>
+    <li><strong>Supabase</strong> — hosting del database, server nell'Unione Europea.</li>
+    <li><strong>Brevo</strong> — invio delle email, azienda europea.</li>
+  </ul>
 
-  <h2>Abbonamento</h2>
-  <p>L'abbonamento SegreterIA Pro è gestito da Apple tramite l'App Store. Non riceviamo né
-  conserviamo dati di pagamento. Si applica la
-  <a href="https://www.apple.com/legal/privacy/">privacy policy di Apple</a>.</p>
+  <h2>Conservazione</h2>
+  <p>Email e profilo sono conservati finché resti iscritto o finché non ne chiedi la
+  cancellazione. I registri dell'abbonamento (token anonimo) sono conservati per il tempo
+  necessario agli obblighi fiscali e di legge.</p>
 
-  <h2>Backup</h2>
-  <p>Se hai attivato il backup iCloud del dispositivo, i dati dell'app possono essere
-  inclusi nel backup gestito da Apple, secondo le impostazioni del tuo account. Anche in
-  quel caso, noi non vi abbiamo accesso.</p>
+  <h2>I tuoi diritti (GDPR)</h2>
+  <p>Hai diritto di <strong>accedere</strong>, <strong>rettificare</strong>,
+  <strong>cancellare</strong>, <strong>limitare</strong> e <strong>opporti</strong> al
+  trattamento, e alla <strong>portabilità</strong> dei dati. Puoi:</p>
+  <ul>
+    <li><strong>Cancellare i dati dall'app</strong>: Impostazioni → Privacy e dati → "Cancella i miei dati dal cloud".</li>
+    <li>Oppure scrivere a <a href="mailto:alessandro.segreter@gmail.com">alessandro.segreter@gmail.com</a>: rispondiamo entro 30 giorni.</li>
+  </ul>
+  <p>Hai inoltre diritto di proporre reclamo al <strong>Garante per la protezione dei dati
+  personali</strong> (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>).</p>
 
-  <h2>Eliminazione dei dati</h2>
-  <p>Eliminando un documento dall'app, o disinstallando l'app, i dati vengono rimossi dal
-  dispositivo.</p>
+  <h2>Backup del dispositivo</h2>
+  <p>Se hai attivato il backup iCloud, i dati dell'app possono esservi inclusi, secondo le
+  impostazioni del tuo account Apple. Anche in quel caso noi non vi abbiamo accesso.</p>
 
-  <h2>Modifiche a questa policy</h2>
-  <p>Eventuali modifiche saranno pubblicate a questo indirizzo con la data di
-  aggiornamento.</p>
+  <h2>Minori</h2>
+  <p>L'app non è destinata a minori di 16 anni e non raccoglie consapevolmente i loro dati.</p>
 
   <h2>Contatti</h2>
-  <p>Per qualsiasi domanda: <a href="mailto:alessandro.segreter@gmail.com">alessandro.segreter@gmail.com</a></p>
+  <p>Per qualsiasi domanda o per esercitare i tuoi diritti:
+  <a href="mailto:alessandro.segreter@gmail.com">alessandro.segreter@gmail.com</a></p>
 
   <footer>© 2026 SegreterIA — Alessandro Frongia</footer>
 </body>
